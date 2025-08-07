@@ -1,0 +1,15 @@
+[Unit]
+Description=Plant Moisture Dashboard
+After=network.target
+
+[Service]
+WorkingDirectory=/home/natxxiii
+ExecStartPre=/bin/sleep 10
+ExecStart=/usr/bin/python3 /home/natxxiii/plant_server.py
+StandardOutput=inherit
+StandardError=inherit
+Restart=always
+User=natxxiii
+
+[Install]
+WantedBy=multi-user.target
